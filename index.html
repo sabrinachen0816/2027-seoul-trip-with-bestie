@@ -437,15 +437,40 @@ let bridgeReadyPromise = new Promise((resolve, reject) => {
 const bridgePending = new Map();
 let bridgeRequestCounter = 0;
 
+function postToCloudBridge(message){
+  // Apps Script HTMLService nests its page inside sandbox iframes.
+  // Send to the outer iframe and every nested frame; only Bridge.html handles it.
+  const queue = [{win: cloudFrame.contentWindow, depth: 0}];
+  const seen = new Set();
+  while(queue.length){
+    const item = queue.shift();
+    const win = item.win;
+    if(!win || seen.has(win) || item.depth > 5) continue;
+    seen.add(win);
+    try { win.postMessage(message, '*'); } catch(e) {}
+    try {
+      for(let i = 0; i < win.frames.length; i++){
+        queue.push({win: win.frames[i], depth: item.depth + 1});
+      }
+    } catch(e) {}
+  }
+}
+
 function setupCloudBridge(){
   if(cloudFrame) return;
   window.addEventListener('message', function(event){
-    if(!cloudFrame || event.source !== cloudFrame.contentWindow) return;
+    // Apps Script HTMLService sends messages from its nested googleusercontent frame,
+    // not from the outer iframe's contentWindow.
+    const trustedOrigin = event.origin === 'https://script.google.com' ||
+      event.origin.indexOf('googleusercontent.com') !== -1;
+    if(!trustedOrigin) return;
     const message = event.data;
     if(!message || message.source !== 'seoul-trip-bridge') return;
     if(message.ready){
-      bridgeReady = true;
-      bridgeReadyResolve(true);
+      if(!bridgeReady){
+        bridgeReady = true;
+        bridgeReadyResolve(true);
+      }
       return;
     }
     const pending = bridgePending.get(message.requestId);
@@ -463,12 +488,12 @@ function setupCloudBridge(){
   cloudFrame.title = 'Seoul Trip cloud sync';
   cloudFrame.setAttribute('aria-hidden', 'true');
   cloudFrame.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;border:0;visibility:hidden;';
-  cloudFrame.src = CLOUD_API_URL + '?bridge=1';
+  cloudFrame.src = CLOUD_API_URL + '?bridge=1&v=' + Date.now();
   document.body.appendChild(cloudFrame);
 
   setTimeout(() => {
     if(!bridgeReady){
-      bridgeReadyReject(new Error('同步橋接頁載入逾時，請確認 Apps Script 已部署最新版本'));
+      bridgeReadyReject(new Error('同步橋接頁仍未回傳訊號，請確認 Apps Script iframe 設定'));
     }
   }, 25000);
 }
@@ -483,12 +508,12 @@ async function cloudRequest(action, payload){
       reject(new Error('雲端回應逾時'));
     }, 30000);
     bridgePending.set(requestId, {resolve, reject, timer});
-    cloudFrame.contentWindow.postMessage({
+    postToCloudBridge({
       source: 'seoul-trip',
       requestId,
       action,
       data: payload || {}
-    }, '*');
+    });
   });
 }
 
