@@ -5,7 +5,39 @@
 <meta name="theme-color" content="#151316">
 <title>2027 SEOUL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+
+/* GenSenRounded TW — load the four font files from ./fonts/ */
+@font-face {
+  font-family: "GenSenRoundedTW";
+  src: url("./GenSenRounded2TW-L.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GenSenRoundedTW";
+  src: url("./GenSenRounded2TW-R.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GenSenRoundedTW";
+  src: url("./GenSenRounded2TW-M.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GenSenRoundedTW";
+  src: url("./GenSenRounded2TW-B.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root{--bg:#151316;--panel:#211e22;--panel2:#29242a;--pink:#e8bdca;--pink2:#c88fa1;--cream:#f8f0f1;--muted:#a99ba2;--line:#40373e;--ink:#2b2227;--white:#fff9fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:'Noto Sans TC',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.serif{font-family:'Noto Serif TC',serif}.wrap{max-width:1050px;margin:auto;padding:0 18px 100px}.hero{padding:28px 0 22px;position:relative}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--pink);text-transform:uppercase}.hero h1{font:clamp(42px,9vw,76px)/.98 'Noto Serif TC',serif;margin:18px 0 8px;letter-spacing:-1px}.hero h1 em{color:var(--pink);font-weight:400}.sub{font-size:11px;letter-spacing:2px;color:#b9aab1}.hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:11px;color:#d7c7cd}.lace{height:14px;margin:20px 0;background:radial-gradient(circle at 7px 7px,transparent 5px,var(--pink2) 5.7px,transparent 6.5px) 0 0/14px 14px repeat-x;opacity:.7}.countdown{background:linear-gradient(120deg,#2b242b,#1d1a1e);border:1px solid #54414b;border-radius:16px;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.countdown small{color:var(--pink);letter-spacing:2px;font-size:10px}.countnum{font:42px 'Noto Serif TC';color:var(--pink)}.countlabel{font-size:11px;color:#c7b7be}.nav{display:flex;gap:7px;overflow:auto;padding:14px 0 18px;position:sticky;top:0;background:rgba(21,19,22,.94);backdrop-filter:blur(12px);z-index:5}.nav button{white-space:nowrap;border:1px solid var(--line);background:transparent;color:#cbbdc3;border-radius:30px;padding:9px 14px;font-size:12px}.nav button.active{background:var(--pink);border-color:var(--pink);color:#251b20;font-weight:700}.section{display:none}.section.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;margin:12px 0 18px}.section-head h2{font:32px 'Noto Serif TC';margin:0;color:var(--pink)}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.btn{border:0;border-radius:9px;background:var(--pink);color:#241b20;padding:10px 14px;font-size:12px;font-weight:700}.btn.ghost{background:transparent;border:1px solid #715c67;color:var(--pink)}.btn.danger{background:#56323e;color:#ffe7ed}.daytabs{display:flex;gap:8px;overflow:auto;margin:12px 0 20px}.daytab{min-width:65px;background:var(--panel);border:1px solid var(--line);color:var(--cream);border-radius:12px;padding:10px 12px;text-align:center}.daytab b{display:block;font:22px 'Noto Serif TC';color:var(--pink)}.daytab span{font-size:10px;color:var(--muted)}.daytab.active{background:#3a2b34;border-color:var(--pink2)}.timeline{position:relative;margin-left:8px;padding-left:23px;border-left:1px solid #765b68}.event{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;margin:0 0 13px}.event:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--pink);left:-29px;top:20px;box-shadow:0 0 0 4px var(--bg)}.event.done{opacity:.55}.event.done .event-title{text-decoration:line-through}.eventtop{display:flex;justify-content:space-between;gap:10px}.time{font:18px 'Noto Serif TC';color:var(--pink)}.tag{font-size:10px;color:var(--pink);border:1px solid #715b66;border-radius:20px;padding:3px 8px;white-space:nowrap}.event-title{font-size:15px;font-weight:600;margin:8px 0 5px}.event-note{font-size:12px;color:var(--muted);white-space:pre-wrap}.event-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.tiny{border:1px solid #54444d;color:#d8c5cd;background:transparent;border-radius:7px;padding:6px 9px;font-size:11px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.card h3{margin:0 0 8px;font-size:14px}.muted{color:var(--muted);font-size:12px}.info-card{display:flex;gap:12px;align-items:flex-start}.info-icon{width:36px;height:36px;display:grid;place-items:center;background:#3a2b34;border-radius:10px;color:var(--pink);flex-shrink:0}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:11px;color:var(--pink)}.field input,.field select,.field textarea{width:100%;background:#171518;border:1px solid #51434a;border-radius:8px;padding:11px;color:var(--cream);outline:none}.field textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.checkrow input{accent-color:var(--pink2);width:17px;height:17px}.progress{height:5px;background:#40363d;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--pink2);width:0}.empty{border:1px dashed #66535e;border-radius:14px;padding:28px;text-align:center;color:var(--muted);font-size:12px}.maplist{display:grid;gap:9px}.mapitem{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px}.mapitem strong{font-size:13px}.mapitem small{display:block;color:var(--muted);margin-top:4px}.foot{text-align:center;color:#82747b;font-size:10px;letter-spacing:2px;margin:35px 0}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:flex-end;justify-content:center;padding:12px}.modal.open{display:flex}.modalbox{width:min(600px,100%);max-height:90vh;overflow:auto;background:#252126;border:1px solid #6b515e;border-radius:18px;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modalhead h3{margin:0;font:25px 'Noto Serif TC';color:var(--pink)}.close{background:none;border:0;color:var(--cream);font-size:24px}.notice{font-size:11px;color:#bcaeb5;line-height:1.7;background:#29242a;padding:12px;border-radius:9px;margin:12px 0}.status{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#c7b9c0}.dot{width:7px;height:7px;border-radius:50%;background:#d1a3b1}.top-actions{display:flex;gap:8px;align-items:center}.hidden{display:none!important}
 @media(max-width:650px){.wrap{padding:0 14px 90px}.hero{padding-top:22px}.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.countdown{padding:14px}.countnum{font-size:36px}.section-head h2{font-size:29px}}
@@ -231,15 +263,6 @@ body{font-family:'Noto Sans TC',sans-serif;letter-spacing:.02em}
 html, body, body * {
   font-family: "GenSenRoundedTW", sans-serif !important;
 }
-
-/* 使用上傳的源泉圓體字型檔 */
-html,body,body *{font-family:'GenSenRounded2TW',sans-serif !important}
-</style>
-<style>
-@font-face{font-family:'GenSenRounded2TW';src:url('./fonts/GenSenRounded2TW-L.ttf') format('truetype');font-style:normal;font-weight:300;font-display:swap}
-@font-face{font-family:'GenSenRounded2TW';src:url('./fonts/GenSenRounded2TW-R.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:'GenSenRounded2TW';src:url('./fonts/GenSenRounded2TW-M.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap}
-@font-face{font-family:'GenSenRounded2TW';src:url('./fonts/GenSenRounded2TW-B.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
 </style>
 </head>
 <body>
