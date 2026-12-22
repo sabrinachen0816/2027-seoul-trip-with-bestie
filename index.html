@@ -59,7 +59,7 @@ body{
     radial-gradient(ellipse at 50% -12%, rgba(185,151,164,.13), transparent 42%),
     var(--bg);
   color:var(--cream);
-  font-family:'Noto Sans TC',sans-serif;
+  font-family:'GenSenRoundedTW','Noto Sans TC',sans-serif;
   letter-spacing:.025em;
 }
 .wrap{max-width:980px;padding-bottom:110px}
@@ -241,7 +241,7 @@ body{
 
 
 /* ===== Chinese typography refinement ===== */
-body{font-family:'Noto Sans TC',sans-serif;letter-spacing:.02em}
+body{font-family:'GenSenRoundedTW','Noto Sans TC',sans-serif;letter-spacing:.02em}
 .hero h1,.section-head h2,.modalhead h3,.countnum{
   font-family:'Noto Serif TC',serif;
   font-weight:500;
@@ -251,7 +251,7 @@ body{font-family:'Noto Sans TC',sans-serif;letter-spacing:.02em}
 .hero h1 em{font-style:normal;color:#c9aeb8}
 .eyebrow,.sub{letter-spacing:.12em}
 .section-head h2{font-size:30px}
-.nav button{font-family:'Noto Sans TC',sans-serif;font-weight:500}
+.nav button{font-family:'GenSenRoundedTW','Noto Sans TC',sans-serif;font-weight:500}
 @media(max-width:650px){
   .hero h1{font-size:clamp(38px,11vw,54px);line-height:1.38}
   .section-head h2{font-size:27px}
@@ -328,8 +328,8 @@ body{background:linear-gradient(180deg,#faf1f4 0%,#f8eef2 100%);font-family:"Gen
 <div class="wrap">
 <header class="hero">
 <div class="eyebrow">2027 年 1 月 6 日 — 1 月 10 日</div>
-<h1>2027 SEOUL</h1>
-<div class="sub">韓國・首爾</div>
+<h1>2027 SEOUL 👯🏻‍♀️✨</h1>
+
 
 
 <div class="countdown"><div><small>出發倒數</small><div class="countlabel" id="countLabel">距離出發還有</div></div><div style="text-align:right"><div class="countnum" id="countNum">—</div><div class="countlabel">出發倒數</div></div></div>
@@ -341,7 +341,7 @@ body{background:linear-gradient(180deg,#faf1f4 0%,#f8eef2 100%);font-family:"Gen
 <section class="section active" id="home">
 
 <div class="grid">
-<div class="card"><div class="muted">📌 下一個固定行程</div><h3 style="margin-top:10px;color:var(--pink)">🎂 蛋糕取貨</h3><div>1 月 7 日 · 20:30</div><div class="muted" style="margin-top:6px">記得預留交通時間</div></div>
+<div class="card"><div class="muted">📌 下一個固定行程</div><div id="nextFixedEvent" style="margin-top:10px"><h3 style="color:var(--pink)">正在整理固定行程…</h3></div></div>
 <div class="card"><div class="muted">🧳 旅程準備進度</div><h3 style="margin-top:10px">旅程準備進度</h3><div class="progress"><span id="homeProgress"></span></div><div class="muted" id="homeProgressText">行李清單 0% 完成</div></div>
 </div>
 <div class="section-head" style="margin-top:28px"><div><h2>快速前往</h2><p>快速前往旅行工具</p></div></div>
@@ -368,7 +368,7 @@ body{background:linear-gradient(180deg,#faf1f4 0%,#f8eef2 100%);font-family:"Gen
 <div class="grid" id="savedList"></div>
 </section>
 <section class="section" id="pack">
-<div class="section-head"><div><h2>行李清單</h2><p>出發前一起確認有沒有漏帶</p></div><button class="btn" onclick="addPack()">＋ 新增</button></div>
+<div class="section-head"><div><h2>行李清單</h2><p>出發前一起確認有沒有漏帶</p></div><button class="btn" onclick="openPack()">＋ 新增</button></div>
 <div class="card"><div style="display:flex;justify-content:space-between"><strong>打包進度</strong><span class="muted" id="packPct">0%</span></div><div class="progress"><span id="packBar"></span></div></div>
 <div id="packList" style="margin-top:15px"></div>
 </section>
@@ -380,10 +380,11 @@ body{background:linear-gradient(180deg,#faf1f4 0%,#f8eef2 100%);font-family:"Gen
 
 </div>
 <div class="modal" id="eventModal"><div class="modalbox"><div class="modalhead"><h3 id="eventModalTitle">新增行程</h3><button class="close" onclick="closeModal('eventModal')">×</button></div>
-<form id="eventForm"><input type="hidden" id="eventId"><div class="formgrid"><div class="field"><label>日期</label><select id="eventDate"><option value="2027-01-06">1/6 · Day 1</option><option value="2027-01-07">1/7 · Day 2</option><option value="2027-01-08">1/8 · Day 3</option><option value="2027-01-09">1/9 · Day 4</option><option value="2027-01-10">1/10 · Day 5</option></select></div><div class="field"><label>時間</label><input id="eventTime" type="time" value="10:00"></div></div>
+<form id="eventForm"><input type="hidden" id="eventId"><div class="formgrid"><div class="field"><label>日期</label><select id="eventDate"><option value="2027-01-06">1/6 · Day 1</option><option value="2027-01-07">1/7 · Day 2</option><option value="2027-01-08">1/8 · Day 3</option><option value="2027-01-09">1/9 · Day 4</option><option value="2027-01-10">1/10 · Day 5</option></select></div><div class="field"><label>時間</label><input id="eventTime" type="time" value="10:00"></div></div><div class="checkrow" style="border:0;padding:0 0 12px"><input id="eventFixed" type="checkbox"><span>設為固定行程（顯示在首頁）</span></div>
 <div class="field"><label>景點 / 店家名稱 *</label><input id="eventName" required placeholder="例如：聖水洞咖啡廳"></div><div class="formgrid"><div class="field"><label>分類</label><select id="eventCategory"><option>景點</option><option>餐廳</option><option>咖啡廳</option><option>購物</option><option>預約</option><option>交通</option><option>其他</option></select></div><div class="field"><label>地圖連結</label><input id="eventUrl" type="url" placeholder="貼上 Google / Naver Map URL"></div></div>
 <div class="field"><label>備註</label><textarea id="eventNote" placeholder="地址、預約資訊、想吃的餐點……"></textarea></div><button class="btn" type="submit">儲存行程</button></form></div></div>
 <div class="modal" id="savedModal"><div class="modalbox"><div class="modalhead"><h3>新增收藏</h3><button class="close" onclick="closeModal('savedModal')">×</button></div><form id="savedForm"><div class="field"><label>商品 / 店家名稱 *</label><input id="savedName" required placeholder="例如：Olive Young"></div><div class="formgrid"><div class="field"><label>類型</label><select id="savedType"><option>想買商品</option><option>想逛店家</option></select></div><div class="field"><label>預算（選填）</label><input id="savedBudget" placeholder="例如 ₩30,000"></div></div><div class="field"><label>連結 / 地圖</label><input id="savedUrl" type="url" placeholder="貼上商品或地圖連結"></div><div class="field"><label>備註</label><textarea id="savedNote"></textarea></div><button class="btn">加入清單</button></form></div></div>
+<div class="modal" id="packModal"><div class="modalbox"><div class="modalhead"><h3>新增行李項目</h3><button class="close" onclick="closeModal('packModal')">×</button></div><form id="packForm"><div class="field"><label>行李項目名稱 *</label><input id="packName" required placeholder="例如：保溫瓶"></div><div class="field"><label>分類</label><select id="packCategory"><option>證件</option><option>電子用品</option><option>衣物</option><option>保養與盥洗</option><option>其他</option></select></div><button class="btn" type="submit">加入行李清單</button></form></div></div>
 <div class="modal" id="infoModal"><div class="modalbox"><div class="modalhead"><h3>新增重要資訊</h3><button class="close" onclick="closeModal('infoModal')">×</button></div><form id="infoForm"><div class="field"><label>資訊標題 *</label><input id="infoName" required placeholder="例如：住宿資訊"></div><div class="field"><label>分類</label><select id="infoType"><option>航班</option><option>住宿</option><option>預約</option><option>交通</option><option>緊急聯絡</option><option>其他</option></select></div><div class="field"><label>詳細內容</label><textarea id="infoDetail" placeholder="地址、時間、訂位姓名、確認編號等"></textarea></div><div class="field"><label>相關連結</label><input id="infoUrl" type="url" placeholder="選填"></div><button class="btn">儲存資訊</button></form></div></div>
 <script>
 const dates=['2027-01-06','2027-01-07','2027-01-08','2027-01-09','2027-01-10'];
@@ -424,24 +425,73 @@ function cloudSnapshot(value){
     infos: value.infos || []
   });
 }
+// Safari-friendly Apps Script bridge (uses google.script.run inside HtmlService iframe)
+let cloudFrame = null;
+let bridgeReady = false;
+let bridgeReadyResolve = null;
+let bridgeReadyReject = null;
+let bridgeReadyPromise = new Promise((resolve, reject) => {
+  bridgeReadyResolve = resolve;
+  bridgeReadyReject = reject;
+});
+const bridgePending = new Map();
+let bridgeRequestCounter = 0;
+
+function setupCloudBridge(){
+  if(cloudFrame) return;
+  window.addEventListener('message', function(event){
+    if(!cloudFrame || event.source !== cloudFrame.contentWindow) return;
+    const message = event.data;
+    if(!message || message.source !== 'seoul-trip-bridge') return;
+    if(message.ready){
+      bridgeReady = true;
+      bridgeReadyResolve(true);
+      return;
+    }
+    const pending = bridgePending.get(message.requestId);
+    if(!pending) return;
+    bridgePending.delete(message.requestId);
+    clearTimeout(pending.timer);
+    if(message.success){
+      pending.resolve(message.data);
+    }else{
+      pending.reject(new Error(message.error || '雲端同步失敗'));
+    }
+  });
+
+  cloudFrame = document.createElement('iframe');
+  cloudFrame.title = 'Seoul Trip cloud sync';
+  cloudFrame.setAttribute('aria-hidden', 'true');
+  cloudFrame.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;border:0;visibility:hidden;';
+  cloudFrame.src = CLOUD_API_URL + '?bridge=1';
+  document.body.appendChild(cloudFrame);
+
+  setTimeout(() => {
+    if(!bridgeReady){
+      bridgeReadyReject(new Error('同步橋接頁載入逾時，請確認 Apps Script 已部署最新版本'));
+    }
+  }, 25000);
+}
+
 async function cloudRequest(action, payload){
-  const response = await fetch(CLOUD_API_URL, {
-    method: 'POST',
-    mode: 'cors',
-    redirect: 'follow',
-    headers: {'Content-Type':'text/plain;charset=utf-8'},
-    body: JSON.stringify({
+  setupCloudBridge();
+  await bridgeReadyPromise;
+  return new Promise((resolve, reject) => {
+    const requestId = 'req-' + (++bridgeRequestCounter) + '-' + Date.now();
+    const timer = setTimeout(() => {
+      bridgePending.delete(requestId);
+      reject(new Error('雲端回應逾時'));
+    }, 30000);
+    bridgePending.set(requestId, {resolve, reject, timer});
+    cloudFrame.contentWindow.postMessage({
+      source: 'seoul-trip',
+      requestId,
       action,
       data: payload || {}
-    })
+    }, '*');
   });
-  const text = await response.text();
-  let result;
-  try { result = JSON.parse(text); }
-  catch(error){ throw new Error('雲端回應格式不正確'); }
-  if(!result.success) throw new Error(result.message || '雲端同步失敗');
-  return result;
 }
+
 async function initCloud(){
   // No password prompt: load the local cache immediately, then sync with the shared sheet.
 
@@ -472,7 +522,7 @@ async function initCloud(){
 
     cloudReady = true;
     lastCloudSnapshot = cloudSnapshot(data);
-    setCloudStatus('☁️ 已連線並同步。這台裝置已記住登入，下次不用再輸入密碼。');
+    setCloudStatus('☁️ 已連線並同步到共同行程。');
     cloudPollTimer = setInterval(pollCloud, 60000);
   }catch(error){
     setCloudStatus('雲端連線失敗：' + error.message + '。目前資料仍保留在這台裝置，請稍後重新整理測試。');
@@ -531,9 +581,9 @@ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',(
 function dateLabel(d){let i=dates.indexOf(d);return `${Number(d.slice(8))}/ ${dayNames[i]||''}`}
 function renderDays(){document.getElementById('dayTabs').innerHTML=dates.map((d,i)=>`<button class="daytab ${d===activeDay?'active':''}" onclick="activeDay='${d}';renderPlan()"><b>${d.slice(8)}</b><span>第 ${i+1} 天</span></button>`).join('');}
 function renderPlan(){renderDays();document.getElementById('dayHeading').textContent=dateLabel(activeDay)+' · '+(activeDay==='2027-01-07'?'蛋糕取貨 20:30':'今天的行程');let ev=data.events.filter(e=>e.date===activeDay).sort((a,b)=>(a.time||'').localeCompare(b.time||''));document.getElementById('timeline').innerHTML=ev.length?ev.map(e=>`<article class="event ${e.done?'done':''}"><div class="eventtop"><span class="time">${e.time||'未設定時間'}</span><span class="tag">${e.category||'其他'}</span></div><div class="event-title">${esc(e.name)}</div>${e.note?`<div class="event-note">${esc(e.note)}</div>`:''}<div class="event-actions"><button class="tiny" onclick="toggleEvent('${e.id}')">${e.done?'取消完成':'完成'}</button>${e.url?`<button class="tiny" onclick="openLink('${escAttr(e.url)}')">🗺️ 開啟地圖</button>`:''}<button class="tiny" onclick="editEvent('${e.id}')">編輯</button>${e.fixed?'':`<button class="tiny" onclick="deleteEvent('${e.id}')">刪除</button>`}</div></article>`).join(''):'<div class="empty">這天還沒有安排行程。<br>點擊「新增」開始規劃吧！</div>'}
-function openEvent(){document.getElementById('eventForm').reset();document.getElementById('eventId').value='';document.getElementById('eventDate').value=activeDay;document.getElementById('eventModalTitle').textContent='新增行程';document.getElementById('eventModal').classList.add('open')}
-function editEvent(id){let e=data.events.find(x=>x.id===id);if(!e)return;openEvent();document.getElementById('eventId').value=id;['Date','Time','Name','Category','Url','Note'].forEach(k=>{let prop=k.toLowerCase();document.getElementById('event'+k).value=e[prop]||''});document.getElementById('eventModalTitle').textContent='Edit itinerary'}
-document.getElementById('eventForm').addEventListener('submit',e=>{e.preventDefault();let id=document.getElementById('eventId').value;let old=data.events.find(x=>x.id===id);let obj={id:id||uid(),date:eventDate.value,time:eventTime.value,name:eventName.value.trim(),category:eventCategory.value,url:eventUrl.value.trim(),note:eventNote.value.trim(),done:old?.done||false,fixed:old?.fixed||false};if(old)Object.assign(old,obj);else data.events.push(obj);activeDay=obj.date;closeModal('eventModal');persist()});
+function openEvent(){document.getElementById('eventForm').reset();document.getElementById('eventId').value='';document.getElementById('eventDate').value=activeDay;document.getElementById('eventFixed').checked=false;document.getElementById('eventModalTitle').textContent='新增行程';document.getElementById('eventModal').classList.add('open')}
+function editEvent(id){let e=data.events.find(x=>x.id===id);if(!e)return;openEvent();document.getElementById('eventId').value=id;['Date','Time','Name','Category','Url','Note'].forEach(k=>{let prop=k.toLowerCase();document.getElementById('event'+k).value=e[prop]||''});document.getElementById('eventFixed').checked=!!e.fixed;document.getElementById('eventModalTitle').textContent='編輯行程'}
+document.getElementById('eventForm').addEventListener('submit',e=>{e.preventDefault();let id=document.getElementById('eventId').value;let old=data.events.find(x=>x.id===id);let obj={id:id||uid(),date:eventDate.value,time:eventTime.value,name:eventName.value.trim(),category:eventCategory.value,url:eventUrl.value.trim(),note:eventNote.value.trim(),done:old?.done||false,fixed:document.getElementById('eventFixed').checked};if(old)Object.assign(old,obj);else data.events.push(obj);activeDay=obj.date;closeModal('eventModal');persist()});
 function toggleEvent(id){let e=data.events.find(x=>x.id===id);if(e&&!e.fixed){e.done=!e.done;persist()}else if(e){e.done=!e.done;persist()}}
 function deleteEvent(id){if(confirm('確定刪除這個行程？')){data.events=data.events.filter(x=>x.id!==id);persist()}}
 function renderMap(){let day=document.getElementById('mapDay').value;let ev=data.events.filter(e=>(day==='all'||e.date===day)&&e.url).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));document.getElementById('mapList').innerHTML=ev.length?ev.map(e=>`<div class="mapitem"><div><strong>${esc(e.name)}</strong><small>${dateLabel(e.date)} · ${e.time||'時間未定'}</small></div><button class="btn ghost" onclick="openLink('${escAttr(e.url)}')">🗺️ 開啟地圖</button></div>`).join(''):'<div class="empty">還沒有附上地圖連結的景點。<br>可以在每日行程新增時貼上地圖網址。</div>'}
@@ -541,7 +591,8 @@ function openSaved(){document.getElementById('savedForm').reset();document.getEl
 document.getElementById('savedForm').addEventListener('submit',e=>{e.preventDefault();data.saved.push({id:uid(),name:savedName.value.trim(),type:savedType.value,budget:savedBudget.value.trim(),url:savedUrl.value.trim(),note:savedNote.value.trim(),done:false});closeModal('savedModal');persist()});
 function renderSaved(){document.getElementById('savedList').innerHTML=data.saved.length?data.saved.map(s=>`<div class="card"><div class="checkrow" style="border:0;padding:0"><input type="checkbox" ${s.done?'checked':''} onchange="toggleSaved('${s.id}')"><div style="flex:1"><h3 style="margin:0">${esc(s.name)}</h3><div class="muted">${esc(s.type)} ${s.budget?'· '+esc(s.budget):''}</div></div><button class="tiny" onclick="deleteSaved('${s.id}')">刪除</button></div>${s.note?`<p class="muted">${esc(s.note)}</p>`:''}${s.url?`<button class="tiny" onclick="openLink('${escAttr(s.url)}')">開啟連結 ↗</button>`:''}</div>`).join(''):'<div class="empty" style="grid-column:1/-1">還沒有收藏項目。<br>把想買的商品和想逛的店先放進來 ♡</div>'}
 function toggleSaved(id){let x=data.saved.find(a=>a.id===id);x.done=!x.done;persist()}function deleteSaved(id){if(confirm('刪除這個項目？')){data.saved=data.saved.filter(x=>x.id!==id);persist()}}
-function addPack(){let name=prompt('想新增什麼行李項目？');if(!name?.trim())return;let cat=prompt('分類名稱（例如：其他）','其他')||'其他';data.pack.push({id:uid(),name:name.trim(),cat,done:false});persist()}
+function openPack(){document.getElementById('packForm').reset();document.getElementById('packModal').classList.add('open')}
+document.getElementById('packForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('packName').value.trim();const cat=document.getElementById('packCategory').value;if(!name)return;data.pack.push({id:uid(),name,cat,done:false});closeModal('packModal');persist()})
 function renderPack(){let groups=[...new Set(data.pack.map(x=>x.cat))];let done=data.pack.filter(x=>x.done).length;let pct=data.pack.length?Math.round(done/data.pack.length*100):0;document.getElementById('packPct').textContent=pct+'%';document.getElementById('packBar').style.width=pct+'%';document.getElementById('homeProgress').style.width=pct+'%';document.getElementById('homeProgressText').textContent=`行李清單 ${pct}% 完成 · ${done}/${data.pack.length}`;document.getElementById('packList').innerHTML=groups.map(g=>`<div class="card" style="margin-bottom:12px"><h3>${esc(g)}</h3>${data.pack.filter(x=>x.cat===g).map(x=>`<div class="checkrow"><input type="checkbox" ${x.done?'checked':''} onchange="togglePack('${x.id}')"><span style="flex:1;${x.done?'text-decoration:line-through;color:#82747b':''}">${esc(x.name)}</span><button class="tiny" onclick="deletePack('${x.id}')">×</button></div>`).join('')}</div>`).join('')}
 function togglePack(id){let x=data.pack.find(a=>a.id===id);x.done=!x.done;persist()}function deletePack(id){data.pack=data.pack.filter(x=>x.id!==id);persist()}
 function openInfo(){document.getElementById('infoForm').reset();document.getElementById('infoModal').classList.add('open')}
@@ -551,7 +602,32 @@ function deleteInfo(id){if(confirm('刪除這張資訊卡？')){data.infos=data.
 function closeModal(id){document.getElementById(id).classList.remove('open')}
 function openLink(url){try{let u=new URL(url);if(['http:','https:'].includes(u.protocol))window.open(u.href,'_blank','noopener')}catch(e){alert('請確認連結格式是否正確。')}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escAttr(s){return esc(s)}
-function renderAll(){renderPlan();renderMap();renderSaved();renderPack();renderInfo()}
+function renderNextFixedEvent(){
+  const target = document.getElementById('nextFixedEvent');
+  if(!target) return;
+  const now = new Date();
+  const upcoming = (data.events || []).filter(event => {
+    if(event.fixed !== true || event.done) return false;
+    if(!event.date) return false;
+    const time = event.time || '23:59';
+    const eventDate = new Date(event.date + 'T' + time + ':00');
+    return !Number.isNaN(eventDate.getTime()) && eventDate >= now;
+  }).sort((a,b) => {
+    const aKey = a.date + 'T' + (a.time || '23:59');
+    const bKey = b.date + 'T' + (b.time || '23:59');
+    return aKey.localeCompare(bKey);
+  });
+  if(!upcoming.length){
+    target.innerHTML = '<h3 style="color:var(--pink)">目前沒有即將到來的固定行程 ♡</h3><div class="muted" style="margin-top:6px">在行程中標記固定行程後，這裡會自動顯示。</div>';
+    return;
+  }
+  const event = upcoming[0];
+  const date = new Date(event.date + 'T00:00:00');
+  const dateText = (date.getMonth()+1) + ' 月 ' + date.getDate() + ' 日';
+  const timeText = event.time ? ' · ' + esc(event.time) : '';
+  target.innerHTML = '<h3 style="margin:0 0 6px;color:var(--pink)">' + esc(event.name) + '</h3><div>' + dateText + timeText + '</div>' + (event.note ? '<div class="muted" style="margin-top:6px">' + esc(event.note) + '</div>' : '');
+}
+function renderAll(){renderPlan();renderMap();renderSaved();renderPack();renderInfo();renderNextFixedEvent()}
 function countdown(){let now=new Date(),target=new Date('2027-01-06T00:00:00+08:00'),diff=Math.ceil((target-now)/86400000);document.getElementById('countNum').textContent=diff>0?diff:diff===0?'0':'♡';document.getElementById('countLabel').textContent=diff>0?'距離出發還有':diff===0?'今天出發！':'旅程回憶中'}
 
 load();renderAll();countdown();setInterval(countdown,3600000);setTimeout(initCloud,300);
