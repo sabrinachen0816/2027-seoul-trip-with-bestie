@@ -351,7 +351,7 @@ body{background:linear-gradient(180deg,#faf1f4 0%,#f8eef2 100%);font-family:"Gen
 <div class="card"><h3>🛍️ 想買清單</h3><p class="muted">把想買的東西先收藏起來。</p><button class="btn ghost" onclick="showTab('saved')">查看清單</button></div>
 <div class="card"><h3>🧳 行李清單</h3><p class="muted">出發前一起確認有沒有漏帶。</p><button class="btn ghost" onclick="showTab('pack')">開始整理</button></div>
 </div>
-<div class="notice">目前是網站預覽版。完成雲端設定後，所有旅伴就能共用同一份資料並同步更新。</div>
+<div class="notice" id="cloudStatus">正在準備雲端同步…</div>
 </section>
 <section class="section" id="plan">
 <div class="section-head"><div><h2>每日行程</h2><p>把每天想去的地方和時間排好</p></div><button class="btn" onclick="openEvent()">＋ 新增</button></div>
@@ -385,7 +385,6 @@ body{background:linear-gradient(180deg,#faf1f4 0%,#f8eef2 100%);font-family:"Gen
 <div class="field"><label>備註</label><textarea id="eventNote" placeholder="地址、預約資訊、想吃的餐點……"></textarea></div><button class="btn" type="submit">儲存行程</button></form></div></div>
 <div class="modal" id="savedModal"><div class="modalbox"><div class="modalhead"><h3>新增收藏</h3><button class="close" onclick="closeModal('savedModal')">×</button></div><form id="savedForm"><div class="field"><label>商品 / 店家名稱 *</label><input id="savedName" required placeholder="例如：Olive Young"></div><div class="formgrid"><div class="field"><label>類型</label><select id="savedType"><option>想買商品</option><option>想逛店家</option></select></div><div class="field"><label>預算（選填）</label><input id="savedBudget" placeholder="例如 ₩30,000"></div></div><div class="field"><label>連結 / 地圖</label><input id="savedUrl" type="url" placeholder="貼上商品或地圖連結"></div><div class="field"><label>備註</label><textarea id="savedNote"></textarea></div><button class="btn">加入清單</button></form></div></div>
 <div class="modal" id="infoModal"><div class="modalbox"><div class="modalhead"><h3>新增重要資訊</h3><button class="close" onclick="closeModal('infoModal')">×</button></div><form id="infoForm"><div class="field"><label>資訊標題 *</label><input id="infoName" required placeholder="例如：住宿資訊"></div><div class="field"><label>分類</label><select id="infoType"><option>航班</option><option>住宿</option><option>預約</option><option>交通</option><option>緊急聯絡</option><option>其他</option></select></div><div class="field"><label>詳細內容</label><textarea id="infoDetail" placeholder="地址、時間、訂位姓名、確認編號等"></textarea></div><div class="field"><label>相關連結</label><input id="infoUrl" type="url" placeholder="選填"></div><button class="btn">儲存資訊</button></form></div></div>
-<div class="modal" id="configModal"><div class="modalbox"><div class="modalhead"><h3>雲端同步設定</h3><button class="close" onclick="closeModal('configModal')">×</button></div><p class="muted">目前先調整網站外觀。Google Sheets + Apps Script 雲端同步會在視覺確認後再接上。</p><div class="field"><label>雲端同步設定（稍後啟用）</label><input id="sbUrl" placeholder="https://xxxx.supabase.co"></div><div class="field"><label>此區暫不使用</label><textarea id="sbKey" placeholder="貼上 anon public key"></textarea></div><button class="btn" onclick="saveConfig()">儲存連線設定</button><div class="notice">提醒：不要在這裡放 service_role key。正式開放朋友共同編輯前，還需要設定資料表與存取權限。</div></div></div>
 <script>
 const dates=['2027-01-06','2027-01-07','2027-01-08','2027-01-09','2027-01-10'];
 const dayNames=['週三','週四','週五','週六','週日'];
@@ -399,7 +398,148 @@ const defaultPack=[
 let data={events:[{id:'cake-fixed',date:'2027-01-07',time:'20:30',name:'蛋糕取貨',category:'預約',note:'固定行程 · 記得預留交通時間',url:'',done:false,fixed:true}],saved:[],infos:[],pack:defaultPack.flatMap(([cat,items])=>items.map((name,i)=>({id:'p'+cat+i,cat,name,done:false})))};
 let activeDay=dates[0];
 function load(){try{const x=JSON.parse(localStorage.getItem('seoulTripV2')||'null');if(x)data={...data,...x}}catch(e){}}
-function persist(){localStorage.setItem('seoulTripV2',JSON.stringify(data));renderAll()}
+function persist(){
+  localStorage.setItem('seoulTripV2',JSON.stringify(data));
+  renderAll();
+  queueCloudSave();
+}
+
+// ===== Google Sheets cloud sync =====
+const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbzmZl1o9zt4sjS3FQ64VgA-mfRNOO80AgxZi9Q7ILooRm9M4JIsJBjiXa-yNRjPe7OD/exec';
+const CLOUD_PASSWORD_KEY = 'seoulTripCloudPasswordV1';
+let cloudPassword = localStorage.getItem(CLOUD_PASSWORD_KEY) || '';
+let cloudReady = false;
+let cloudSaving = false;
+let cloudSaveTimer = null;
+let cloudPollTimer = null;
+let lastCloudSnapshot = '';
+
+function setCloudStatus(message){
+  const el = document.getElementById('cloudStatus');
+  if(el) el.textContent = message;
+}
+function cloudSnapshot(value){
+  return JSON.stringify({
+    events: value.events || [],
+    saved: value.saved || [],
+    pack: value.pack || [],
+    infos: value.infos || []
+  });
+}
+async function cloudRequest(action, payload){
+  const response = await fetch(CLOUD_API_URL, {
+    method: 'POST',
+    mode: 'cors',
+    redirect: 'follow',
+    headers: {'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify({
+      password: cloudPassword,
+      action,
+      data: payload || {}
+    })
+  });
+  const text = await response.text();
+  let result;
+  try { result = JSON.parse(text); }
+  catch(error){ throw new Error('雲端回應格式不正確'); }
+  if(!result.success) throw new Error(result.message || '雲端同步失敗');
+  return result;
+}
+async function initCloud(){
+  if(!cloudPassword){
+    const entered = prompt('歡迎使用 Seoul Trip 2027！\\n請輸入旅伴共用密碼（這台裝置只需輸入一次）。');
+    if(!entered || !entered.trim()){
+      setCloudStatus('尚未登入雲端：目前只會儲存在這台裝置。重新整理頁面即可再次輸入共用密碼。');
+      return;
+    }
+    cloudPassword = entered.trim();
+    localStorage.setItem(CLOUD_PASSWORD_KEY, cloudPassword);
+  }
+
+  setCloudStatus('正在連線 Google Sheets…');
+  try{
+    const result = await cloudRequest('getData');
+    const remote = result.data || {};
+    const hasRemoteData = ['events','saved','pack','infos'].some(
+      key => Array.isArray(remote[key]) && remote[key].length > 0
+    );
+
+    if(hasRemoteData){
+      data = {
+        ...data,
+        events: Array.isArray(remote.events) ? remote.events : [],
+        saved: Array.isArray(remote.saved) ? remote.saved : [],
+        pack: Array.isArray(remote.pack) ? remote.pack : [],
+        infos: Array.isArray(remote.infos) ? remote.infos : []
+      };
+      localStorage.setItem('seoulTripV2', JSON.stringify(data));
+      renderAll();
+    }else{
+      // First connection: seed the empty shared sheet with the existing trip defaults.
+      await cloudRequest('saveData', data);
+    }
+
+    cloudReady = true;
+    lastCloudSnapshot = cloudSnapshot(data);
+    setCloudStatus('☁️ 已連線並同步。這台裝置已記住登入，下次不用再輸入密碼。');
+    cloudPollTimer = setInterval(pollCloud, 15000);
+  }catch(error){
+    if(String(error.message).includes('密碼錯誤')){
+      localStorage.removeItem(CLOUD_PASSWORD_KEY);
+      cloudPassword = '';
+      setCloudStatus('共用密碼不正確。請重新整理頁面，再輸入一次密碼。');
+    }else{
+      setCloudStatus('雲端連線失敗：' + error.message + '。目前資料仍保留在這台裝置，請稍後重新整理測試。');
+    }
+  }
+}
+function queueCloudSave(){
+  if(!cloudReady) return;
+  clearTimeout(cloudSaveTimer);
+  setCloudStatus('有新變更，正在準備同步…');
+  cloudSaveTimer = setTimeout(async ()=>{
+    if(cloudSaving) return;
+    cloudSaving = true;
+    const payload = JSON.parse(JSON.stringify(data));
+    const payloadSnapshot = cloudSnapshot(payload);
+    try{
+      await cloudRequest('saveData', payload);
+      lastCloudSnapshot = payloadSnapshot;
+      setCloudStatus('☁️ 已同步到共同行程。');
+    }catch(error){
+      setCloudStatus('同步暫時失敗：' + error.message + '。資料仍保留在本機，請稍後再試。');
+    }finally{
+      cloudSaving = false;
+      if(cloudReady && cloudSnapshot(data) !== lastCloudSnapshot) queueCloudSave();
+    }
+  }, 600);
+}
+async function pollCloud(){
+  if(!cloudReady || cloudSaving) return;
+  try{
+    const result = await cloudRequest('getData');
+    const remote = result.data || {};
+    const snapshot = cloudSnapshot(remote);
+    if(snapshot !== lastCloudSnapshot){
+      data = {
+        ...data,
+        events: Array.isArray(remote.events) ? remote.events : [],
+        saved: Array.isArray(remote.saved) ? remote.saved : [],
+        pack: Array.isArray(remote.pack) ? remote.pack : [],
+        infos: Array.isArray(remote.infos) ? remote.infos : []
+      };
+      localStorage.setItem('seoulTripV2', JSON.stringify(data));
+      renderAll();
+      lastCloudSnapshot = snapshot;
+      setCloudStatus('☁️ 已收到旅伴的最新更新。');
+    }else{
+      setCloudStatus('☁️ 雲端同步正常。');
+    }
+  }catch(error){
+    setCloudStatus('雲端暫時無法更新：' + error.message);
+  }
+}
+
 function uid(){return 'id'+Date.now()+Math.random().toString(16).slice(2,7)}
 function showTab(tab){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='map')renderMap()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
@@ -428,7 +568,7 @@ function openLink(url){try{let u=new URL(url);if(['http:','https:'].includes(u.p
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escAttr(s){return esc(s)}
 function renderAll(){renderPlan();renderMap();renderSaved();renderPack();renderInfo()}
 function countdown(){let now=new Date(),target=new Date('2027-01-06T00:00:00+08:00'),diff=Math.ceil((target-now)/86400000);document.getElementById('countNum').textContent=diff>0?diff:diff===0?'0':'♡';document.getElementById('countLabel').textContent=diff>0?'距離出發還有':diff===0?'今天出發！':'旅程回憶中'}
-function saveConfig(){localStorage.setItem('sbUrl',sbUrl.value.trim());localStorage.setItem('sbKey',sbKey.value.trim());alert('已暫存設定。雲端同步仍需完成資料表與權限設定。')}
-load();renderAll();countdown();setInterval(countdown,3600000);
+
+load();renderAll();countdown();setInterval(countdown,3600000);initCloud();
 </script>
 </body></html>
