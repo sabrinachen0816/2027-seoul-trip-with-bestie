@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151316">
+<title>2027 SEOUL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--bg:#151316;--panel:#211e22;--panel2:#29242a;--pink:#e8bdca;--pink2:#c88fa1;--cream:#f8f0f1;--muted:#a99ba2;--line:#40373e;--ink:#2b2227;--white:#fff9fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:'Noto Sans TC',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.serif{font-family:'Noto Serif TC',serif}.wrap{max-width:1050px;margin:auto;padding:0 18px 100px}.hero{padding:28px 0 22px;position:relative}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--pink);text-transform:uppercase}.hero h1{font:clamp(42px,9vw,76px)/.98 'Noto Serif TC',serif;margin:18px 0 8px;letter-spacing:-1px}.hero h1 em{color:var(--pink);font-weight:400}.sub{font-size:11px;letter-spacing:2px;color:#b9aab1}.hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:11px;color:#d7c7cd}.lace{height:14px;margin:20px 0;background:radial-gradient(circle at 7px 7px,transparent 5px,var(--pink2) 5.7px,transparent 6.5px) 0 0/14px 14px repeat-x;opacity:.7}.countdown{background:linear-gradient(120deg,#2b242b,#1d1a1e);border:1px solid #54414b;border-radius:16px;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.countdown small{color:var(--pink);letter-spacing:2px;font-size:10px}.countnum{font:42px 'Noto Serif TC';color:var(--pink)}.countlabel{font-size:11px;color:#c7b7be}.nav{display:flex;gap:7px;overflow:auto;padding:14px 0 18px;position:sticky;top:0;background:rgba(21,19,22,.94);backdrop-filter:blur(12px);z-index:5}.nav button{white-space:nowrap;border:1px solid var(--line);background:transparent;color:#cbbdc3;border-radius:30px;padding:9px 14px;font-size:12px}.nav button.active{background:var(--pink);border-color:var(--pink);color:#251b20;font-weight:700}.section{display:none}.section.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;margin:12px 0 18px}.section-head h2{font:32px 'Noto Serif TC';margin:0;color:var(--pink)}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.btn{border:0;border-radius:9px;background:var(--pink);color:#241b20;padding:10px 14px;font-size:12px;font-weight:700}.btn.ghost{background:transparent;border:1px solid #715c67;color:var(--pink)}.btn.danger{background:#56323e;color:#ffe7ed}.daytabs{display:flex;gap:8px;overflow:auto;margin:12px 0 20px}.daytab{min-width:65px;background:var(--panel);border:1px solid var(--line);color:var(--cream);border-radius:12px;padding:10px 12px;text-align:center}.daytab b{display:block;font:22px 'Noto Serif TC';color:var(--pink)}.daytab span{font-size:10px;color:var(--muted)}.daytab.active{background:#3a2b34;border-color:var(--pink2)}.timeline{position:relative;margin-left:8px;padding-left:23px;border-left:1px solid #765b68}.event{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;margin:0 0 13px}.event:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--pink);left:-29px;top:20px;box-shadow:0 0 0 4px var(--bg)}.event.done{opacity:.55}.event.done .event-title{text-decoration:line-through}.eventtop{display:flex;justify-content:space-between;gap:10px}.time{font:18px 'Noto Serif TC';color:var(--pink)}.tag{font-size:10px;color:var(--pink);border:1px solid #715b66;border-radius:20px;padding:3px 8px;white-space:nowrap}.event-title{font-size:15px;font-weight:600;margin:8px 0 5px}.event-note{font-size:12px;color:var(--muted);white-space:pre-wrap}.event-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.tiny{border:1px solid #54444d;color:#d8c5cd;background:transparent;border-radius:7px;padding:6px 9px;font-size:11px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.card h3{margin:0 0 8px;font-size:14px}.muted{color:var(--muted);font-size:12px}.info-card{display:flex;gap:12px;align-items:flex-start}.info-icon{width:36px;height:36px;display:grid;place-items:center;background:#3a2b34;border-radius:10px;color:var(--pink);flex-shrink:0}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:11px;color:var(--pink)}.field input,.field select,.field textarea{width:100%;background:#171518;border:1px solid #51434a;border-radius:8px;padding:11px;color:var(--cream);outline:none}.field textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.checkrow input{accent-color:var(--pink2);width:17px;height:17px}.progress{height:5px;background:#40363d;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--pink2);width:0}.empty{border:1px dashed #66535e;border-radius:14px;padding:28px;text-align:center;color:var(--muted);font-size:12px}.maplist{display:grid;gap:9px}.mapitem{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px}.mapitem strong{font-size:13px}.mapitem small{display:block;color:var(--muted);margin-top:4px}.foot{text-align:center;color:#82747b;font-size:10px;letter-spacing:2px;margin:35px 0}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:flex-end;justify-content:center;padding:12px}.modal.open{display:flex}.modalbox{width:min(600px,100%);max-height:90vh;overflow:auto;background:#252126;border:1px solid #6b515e;border-radius:18px;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modalhead h3{margin:0;font:25px 'Noto Serif TC';color:var(--pink)}.close{background:none;border:0;color:var(--cream);font-size:24px}.notice{font-size:11px;color:#bcaeb5;line-height:1.7;background:#29242a;padding:12px;border-radius:9px;margin:12px 0}.status{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#c7b9c0}.dot{width:7px;height:7px;border-radius:50%;background:#d1a3b1}.top-actions{display:flex;gap:8px;align-items:center}.hidden{display:none!important}
+@media(max-width:650px){.wrap{padding:0 14px 90px}.hero{padding-top:22px}.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.countdown{padding:14px}.countnum{font-size:36px}.section-head h2{font-size:29px}}
+
+/* ===== Visual refresh: dark romantic / ivory lace / dusty rose ===== */
+:root{
+  --bg:#100f11;
+  --panel:#1b191c;
+  --panel2:#242126;
+  --pink:#c9aeb8;
+  --pink2:#a98b98;
+  --cream:#f1e9e8;
+  --muted:#b0a4a5;
+  --line:#494147;
+  --white:#fffaf8;
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(185,151,164,.13), transparent 42%),
+    var(--bg);
+  color:var(--cream);
+  font-family:'Noto Sans TC',sans-serif;
+  letter-spacing:.025em;
+}
+.wrap{max-width:980px;padding-bottom:110px}
+.hero{padding:42px 0 26px}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#c8b3bb}
+.hero h1{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  font-size:clamp(54px,10vw,88px);
+  line-height:.86;
+  letter-spacing:-1.8px;
+  margin:24px 0 14px;
+  color:#f4eded;
+}
+.hero h1 em{color:#c7aeb8;font-weight:400}
+.sub{font-size:10px;letter-spacing:3.5px;color:#c0b2b5}
+.hero-meta{gap:12px 22px;color:#c7babe;font-size:10px;letter-spacing:1.1px}
+.lace{
+  height:28px;
+  margin:25px 0 24px;
+  opacity:.92;
+  background-repeat:repeat-x;
+  background-size:84px 28px;
+  background-position:center;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='28' viewBox='0 0 84 28'%3E%3Cg fill='none' stroke='%23f4eeee' stroke-width='1' opacity='.9'%3E%3Cpath d='M0 14 Q7 2 14 14 T28 14 T42 14 T56 14 T70 14 T84 14'/%3E%3Ccircle cx='14' cy='14' r='5'/%3E%3Ccircle cx='42' cy='14' r='5'/%3E%3Ccircle cx='70' cy='14' r='5'/%3E%3Cpath d='M14 9 Q8 3 5 8 Q8 14 14 14 Q20 14 23 8 Q20 3 14 9Z'/%3E%3Cpath d='M42 9 Q36 3 33 8 Q36 14 42 14 Q48 14 51 8 Q48 3 42 9Z'/%3E%3Cpath d='M70 9 Q64 3 61 8 Q64 14 70 14 Q76 14 79 8 Q76 3 70 9Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.countdown{
+  background:linear-gradient(120deg,#242025,#181619);
+  border:1px solid #66545d;
+  border-radius:3px;
+  padding:20px 22px;
+  position:relative;
+}
+.countdown:after{
+  content:"";
+  position:absolute;inset:5px;
+  border:1px solid rgba(239,228,231,.16);
+  pointer-events:none;
+}
+.countdown small{color:#cdb5bf;letter-spacing:2.6px}
+.countnum{font-family:'Noto Serif TC',serif;color:#d6bdc6;font-size:50px}
+.countlabel{color:#c5b8bc;font-size:11px}
+.nav{
+  gap:8px;
+  padding:14px 0 20px;
+  background:rgba(16,15,17,.94);
+  border-bottom:1px solid rgba(226,213,218,.13);
+}
+.nav button{
+  border:1px solid #51464c;
+  background:#1a181b;
+  color:#d2c5c8;
+  border-radius:2px;
+  padding:10px 16px;
+  font-size:12px;
+  letter-spacing:.08em;
+}
+.nav button.active{
+  background:#c9b2bb;
+  border-color:#c9b2bb;
+  color:#211b1f;
+  font-weight:600;
+}
+.section-head{margin:25px 0 20px;align-items:center}
+.section-head h2{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  font-size:38px;
+  letter-spacing:.01em;
+  color:#d2bac3;
+}
+.section-head p{font-size:12px;color:#b4a8aa;letter-spacing:.03em}
+.btn{
+  background:#c8b0ba;color:#211a1e;border-radius:3px;
+  font-size:12px;font-weight:600;letter-spacing:.04em;
+}
+.btn.ghost{border:1px solid #8e7781;color:#d7c3ca;background:transparent}
+.card,.event,.mapitem{
+  background:linear-gradient(145deg,#211e22,#19171a);
+  border:1px solid #494047;
+  border-radius:4px;
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+.card{padding:19px}
+.card h3,.event-title{font-weight:500;letter-spacing:.035em;color:#f0e7e8}
+.muted,.event-note{color:#b3a7a9}
+.time,.daytab b{font-family:'Noto Serif TC',serif;color:#d2b8c2}
+.tag{color:#d7c0c9;border-color:#77636d;border-radius:2px}
+.daytab{
+  border-radius:3px;background:#1c191d;border-color:#51464d;
+}
+.daytab.active{background:#342a31;border-color:#b99eaa}
+.daytab b{font-size:27px}
+.timeline{border-left:1px solid #8d7480}
+.event:before{background:#d5bdc6;box-shadow:0 0 0 4px var(--bg)}
+.field label{color:#d2b9c2}
+.field input,.field select,.field textarea{background:#131114;border-color:#574a51;border-radius:3px}
+.empty{border-color:#74636b;color:#b6a9ad;border-radius:4px}
+.info-icon{background:#352b32;color:#d9c2cb;border-radius:3px}
+.notice{background:#211d22;color:#c2b6b9;border-left:2px solid #a78c98;border-radius:2px}
+.modalbox{background:#211e22;border-color:#75616b;border-radius:5px}
+.modalhead h3{font-family:'Noto Serif TC',serif;color:#d6bdc6;font-size:30px}
+.foot{color:#9b8d92}
+
+/* Lace corner details: deliberately visible, but kept airy */
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  width:76px;height:76px;
+  pointer-events:none;
+  opacity:.62;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 17px, #eee5e7 17.8px, transparent 19px),
+    radial-gradient(circle at 50% 5%, transparent 10px, #eee5e7 10.8px, transparent 12px),
+    radial-gradient(circle at 95% 50%, transparent 10px, #eee5e7 10.8px, transparent 12px),
+    radial-gradient(circle at 50% 95%, transparent 10px, #eee5e7 10.8px, transparent 12px),
+    radial-gradient(circle at 5% 50%, transparent 10px, #eee5e7 10.8px, transparent 12px);
+}
+.hero:before{top:20px;right:2px}
+.hero:after{bottom:24px;left:0;transform:scale(.68)}
+
+/* Mobile-first bottom tab bar */
+@media(max-width:650px){
+  .wrap{padding:0 15px calc(104px + env(safe-area-inset-bottom))}
+  .hero{padding-top:28px}
+  .hero h1{font-size:clamp(55px,15vw,74px);margin-top:22px}
+  .hero-meta{font-size:9px;gap:8px 13px}
+  .lace{margin:22px 0}
+  .countdown{padding:16px}
+  .countnum{font-size:43px}
+  .nav{
+    position:fixed;
+    left:0;right:0;bottom:0;top:auto;
+    z-index:30;
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:0;
+    padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+    background:rgba(19,17,20,.97);
+    border-top:1px solid #76636c;
+    border-bottom:0;
+    backdrop-filter:blur(18px);
+    box-shadow:0 -8px 28px rgba(0,0,0,.35);
+  }
+  .nav button{
+    min-width:0;
+    border:0;
+    background:transparent;
+    border-radius:0;
+    padding:7px 1px 5px;
+    color:#b9acb1;
+    font-size:11px;
+    letter-spacing:0;
+    white-space:nowrap;
+  }
+  .nav button:before{
+    display:block;
+    font-family:serif;
+    font-size:17px;
+    line-height:1.2;
+    margin-bottom:3px;
+    color:#cdb7c0;
+  }
+  .nav button[data-tab="home"]:before{content:"⌂"}
+  .nav button[data-tab="plan"]:before{content:"✧"}
+  .nav button[data-tab="map"]:before{content:"⌖"}
+  .nav button[data-tab="saved"]:before{content:"♡"}
+  .nav button[data-tab="pack"]:before{content:"♧"}
+  .nav button[data-tab="info"]:before{content:"✉"}
+  .nav button.active{background:transparent;color:#f0dfe5;font-weight:600}
+  .nav button.active:before{color:#e1c6d0}
+  .section-head h2{font-size:34px}
+  .grid{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+  .card{padding:17px}
+  .modal{padding:0;align-items:flex-end}
+  .modalbox{border-radius:12px 12px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
+}
+
+
+/* ===== Chinese typography refinement ===== */
+body{font-family:'Noto Sans TC',sans-serif;letter-spacing:.02em}
+.hero h1,.section-head h2,.modalhead h3,.countnum{
+  font-family:'Noto Serif TC',serif;
+  font-weight:500;
+  letter-spacing:.04em;
+}
+.hero h1{font-size:clamp(42px,8vw,66px);line-height:1.35;letter-spacing:.06em}
+.hero h1 em{font-style:normal;color:#c9aeb8}
+.eyebrow,.sub{letter-spacing:.12em}
+.section-head h2{font-size:30px}
+.nav button{font-family:'Noto Sans TC',sans-serif;font-weight:500}
+@media(max-width:650px){
+  .hero h1{font-size:clamp(38px,11vw,54px);line-height:1.38}
+  .section-head h2{font-size:27px}
+  .nav button{font-size:12px}
+}
+
+
+/* 全站統一使用源泉圓體 */
+html, body, body * {
+  font-family: "GenSenRoundedTW", sans-serif !important;
+}
+
+/* 使用上傳的源泉圓體字型檔 */
+html,body,body *{font-family:'GenSenRounded2TW',sans-serif !important}
+</style>
+<style>
+@font-face{font-family:'GenSenRounded2TW';src:url('./fonts/GenSenRounded2TW-L.ttf') format('truetype');font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:'GenSenRounded2TW';src:url('./fonts/GenSenRounded2TW-R.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'GenSenRounded2TW';src:url('./fonts/GenSenRounded2TW-M.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:'GenSenRounded2TW';src:url('./fonts/GenSenRounded2TW-B.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">2027 年 1 月 6 日 — 1 月 10 日</div>
+<h1>2027 SEOUL</h1>
+<div class="sub">韓國・首爾</div>
+<div class="hero-meta"><span>JAN 06 — 10, 2027</span><span>5 DAYS · 4 NIGHTS</span><span>2 TRAVELERS</span></div>
+<div class="lace"></div>
+<div class="countdown"><div><small>COUNTDOWN TO OUR TRIP</small><div class="countlabel" id="countLabel">距離出發還有</div></div><div style="text-align:right"><div class="countnum" id="countNum">—</div><div class="countlabel">出發倒數</div></div></div>
+</header>
+<nav class="nav" id="nav">
+<button class="active" data-tab="home">首頁</button><button data-tab="plan">行程</button><button data-tab="map">地圖</button><button data-tab="saved">收藏</button><button data-tab="pack">行李</button><button data-tab="info">資訊</button>
+</nav>
+<main>
+<section class="section active" id="home">
+<div class="section-head"><div><h2>Our Journey</h2><p>把這趟旅行的每個期待都收進來。</p></div></div>
+<div class="grid">
+<div class="card"><div class="muted">UP NEXT · 下一個固定行程</div><h3 style="margin-top:10px;color:var(--pink)">🎂 蛋糕取貨</h3><div>1 月 7 日 · 20:30</div><div class="muted" style="margin-top:6px">記得預留交通時間</div></div>
+<div class="card"><div class="muted">TRIP PROGRESS</div><h3 style="margin-top:10px">旅程準備進度</h3><div class="progress"><span id="homeProgress"></span></div><div class="muted" id="homeProgressText">行李清單 0% 完成</div></div>
+</div>
+<div class="section-head" style="margin-top:28px"><div><h2>Quick Access</h2><p>快速前往旅行工具</p></div></div>
+<div class="grid">
+<div class="card"><h3>✦ 每日行程</h3><p class="muted">安排每天想去的地方與時間。</p><button class="btn ghost" onclick="showTab('plan')">查看行程</button></div>
+<div class="card"><h3>✦ 重要資訊</h3><p class="muted">航班、住宿、預約資料集中管理。</p><button class="btn ghost" onclick="showTab('info')">查看資訊</button></div>
+<div class="card"><h3>✦ 想買清單</h3><p class="muted">把想買的東西先收藏起來。</p><button class="btn ghost" onclick="showTab('saved')">查看清單</button></div>
+<div class="card"><h3>✦ 行李清單</h3><p class="muted">出發前一起確認有沒有漏帶。</p><button class="btn ghost" onclick="showTab('pack')">開始整理</button></div>
+</div>
+<div class="notice">目前是網站預覽版。完成雲端設定後，所有旅伴就能共用同一份資料並同步更新。</div>
+</section>
+<section class="section" id="plan">
+<div class="section-head"><div><h2>Daily Itinerary</h2><p>每日行程 · Add a little adventure</p></div><button class="btn" onclick="openEvent()">＋ 新增</button></div>
+<div class="daytabs" id="dayTabs"></div><div id="dayHeading" class="muted" style="margin-bottom:14px"></div><div class="timeline" id="timeline"></div>
+</section>
+<section class="section" id="map">
+<div class="section-head"><div><h2>Map & Places</h2><p>所有景點的地圖連結集中在這裡。</p></div></div>
+<div class="field" style="max-width:260px"><label>依日期查看</label><select id="mapDay" onchange="renderMap()"><option value="all">全部日期</option><option value="2027-01-06">1/6 · Day 1</option><option value="2027-01-07">1/7 · Day 2</option><option value="2027-01-08">1/8 · Day 3</option><option value="2027-01-09">1/9 · Day 4</option><option value="2027-01-10">1/10 · Day 5</option></select></div>
+<div id="mapList" class="maplist"></div>
+<div class="notice">點選「開啟地圖」即可使用你新增的 Google Maps 或 Naver Map 連結。此版本先以地圖連結為主，不會自動計算路線。</div>
+</section>
+<section class="section" id="saved">
+<div class="section-head"><div><h2>Wishlist</h2><p>想買的東西 · Little things we love</p></div><button class="btn" onclick="openSaved()">＋ 新增</button></div>
+<div class="grid" id="savedList"></div>
+</section>
+<section class="section" id="pack">
+<div class="section-head"><div><h2>Packing List</h2><p>行李清單 · Don't forget a thing</p></div><button class="btn" onclick="addPack()">＋ 新增</button></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><strong>打包進度</strong><span class="muted" id="packPct">0%</span></div><div class="progress"><span id="packBar"></span></div></div>
+<div id="packList" style="margin-top:15px"></div>
+</section>
+<section class="section" id="info">
+<div class="section-head"><div><h2>Important Info</h2><p>重要資訊 · Everything in one place</p></div><button class="btn" onclick="openInfo()">＋ 新增</button></div>
+<div class="grid" id="infoList"></div>
+</section>
+</main>
+<div class="foot">MADE WITH LOVE · SEOUL 2027</div>
+</div>
+<div class="modal" id="eventModal"><div class="modalbox"><div class="modalhead"><h3 id="eventModalTitle">Add to itinerary</h3><button class="close" onclick="closeModal('eventModal')">×</button></div>
+<form id="eventForm"><input type="hidden" id="eventId"><div class="formgrid"><div class="field"><label>日期</label><select id="eventDate"><option value="2027-01-06">1/6 · Day 1</option><option value="2027-01-07">1/7 · Day 2</option><option value="2027-01-08">1/8 · Day 3</option><option value="2027-01-09">1/9 · Day 4</option><option value="2027-01-10">1/10 · Day 5</option></select></div><div class="field"><label>時間</label><input id="eventTime" type="time" value="10:00"></div></div>
+<div class="field"><label>景點 / 店家名稱 *</label><input id="eventName" required placeholder="例如：聖水洞咖啡廳"></div><div class="formgrid"><div class="field"><label>分類</label><select id="eventCategory"><option>景點</option><option>餐廳</option><option>咖啡廳</option><option>購物</option><option>預約</option><option>交通</option><option>其他</option></select></div><div class="field"><label>地圖連結</label><input id="eventUrl" type="url" placeholder="貼上 Google / Naver Map URL"></div></div>
+<div class="field"><label>備註</label><textarea id="eventNote" placeholder="地址、預約資訊、想吃的餐點……"></textarea></div><button class="btn" type="submit">儲存行程</button></form></div></div>
+<div class="modal" id="savedModal"><div class="modalbox"><div class="modalhead"><h3>Add to wishlist</h3><button class="close" onclick="closeModal('savedModal')">×</button></div><form id="savedForm"><div class="field"><label>商品 / 店家名稱 *</label><input id="savedName" required placeholder="例如：Olive Young"></div><div class="formgrid"><div class="field"><label>類型</label><select id="savedType"><option>想買商品</option><option>想逛店家</option></select></div><div class="field"><label>預算（選填）</label><input id="savedBudget" placeholder="例如 ₩30,000"></div></div><div class="field"><label>連結 / 地圖</label><input id="savedUrl" type="url" placeholder="貼上商品或地圖連結"></div><div class="field"><label>備註</label><textarea id="savedNote"></textarea></div><button class="btn">加入清單</button></form></div></div>
+<div class="modal" id="infoModal"><div class="modalbox"><div class="modalhead"><h3>Add important info</h3><button class="close" onclick="closeModal('infoModal')">×</button></div><form id="infoForm"><div class="field"><label>資訊標題 *</label><input id="infoName" required placeholder="例如：住宿資訊"></div><div class="field"><label>分類</label><select id="infoType"><option>航班</option><option>住宿</option><option>預約</option><option>交通</option><option>緊急聯絡</option><option>其他</option></select></div><div class="field"><label>詳細內容</label><textarea id="infoDetail" placeholder="地址、時間、訂位姓名、確認編號等"></textarea></div><div class="field"><label>相關連結</label><input id="infoUrl" type="url" placeholder="選填"></div><button class="btn">儲存資訊</button></form></div></div>
+<div class="modal" id="configModal"><div class="modalbox"><div class="modalhead"><h3>Cloud connection</h3><button class="close" onclick="closeModal('configModal')">×</button></div><p class="muted">目前先調整網站外觀。Google Sheets + Apps Script 雲端同步會在視覺確認後再接上。</p><div class="field"><label>雲端同步設定（稍後啟用）</label><input id="sbUrl" placeholder="https://xxxx.supabase.co"></div><div class="field"><label>此區暫不使用</label><textarea id="sbKey" placeholder="貼上 anon public key"></textarea></div><button class="btn" onclick="saveConfig()">儲存連線設定</button><div class="notice">提醒：不要在這裡放 service_role key。正式開放朋友共同編輯前，還需要設定資料表與存取權限。</div></div></div>
+<script>
+const dates=['2027-01-06','2027-01-07','2027-01-08','2027-01-09','2027-01-10'];
+const dayNames=['週三','週四','週五','週六','週日'];
+const defaultPack=[
+['證件',['護照','身分證','機票 / 訂房資料']],
+['電子用品',['手機','充電器','行動電源','轉接頭','耳機']],
+['衣物',['外套','上衣','褲子','襪子','睡衣']],
+['保養與盥洗',['保養品','化妝品','卸妝用品','牙刷 / 牙膏']],
+['其他',['常備藥品','雨傘','購物袋','旅行用小包']]
+];
+let data={events:[{id:'cake-fixed',date:'2027-01-07',time:'20:30',name:'蛋糕取貨',category:'預約',note:'固定行程 · 記得預留交通時間',url:'',done:false,fixed:true}],saved:[],infos:[],pack:defaultPack.flatMap(([cat,items])=>items.map((name,i)=>({id:'p'+cat+i,cat,name,done:false})))};
+let activeDay=dates[0];
+function load(){try{const x=JSON.parse(localStorage.getItem('seoulTripV2')||'null');if(x)data={...data,...x}}catch(e){}}
+function persist(){localStorage.setItem('seoulTripV2',JSON.stringify(data));renderAll()}
+function uid(){return 'id'+Date.now()+Math.random().toString(16).slice(2,7)}
+function showTab(tab){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='map')renderMap()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function dateLabel(d){let i=dates.indexOf(d);return `${Number(d.slice(8))}/ ${dayNames[i]||''}`}
+function renderDays(){document.getElementById('dayTabs').innerHTML=dates.map((d,i)=>`<button class="daytab ${d===activeDay?'active':''}" onclick="activeDay='${d}';renderPlan()"><b>${d.slice(8)}</b><span>DAY ${i+1}</span></button>`).join('');}
+function renderPlan(){renderDays();document.getElementById('dayHeading').textContent=dateLabel(activeDay)+' · '+(activeDay==='2027-01-07'?'蛋糕取貨 20:30':'Your day, your pace');let ev=data.events.filter(e=>e.date===activeDay).sort((a,b)=>(a.time||'').localeCompare(b.time||''));document.getElementById('timeline').innerHTML=ev.length?ev.map(e=>`<article class="event ${e.done?'done':''}"><div class="eventtop"><span class="time">${e.time||'未設定時間'}</span><span class="tag">${e.category||'其他'}</span></div><div class="event-title">${esc(e.name)}</div>${e.note?`<div class="event-note">${esc(e.note)}</div>`:''}<div class="event-actions"><button class="tiny" onclick="toggleEvent('${e.id}')">${e.done?'取消完成':'✓ 完成'}</button>${e.url?`<button class="tiny" onclick="openLink('${escAttr(e.url)}')">開啟地圖 ↗</button>`:''}<button class="tiny" onclick="editEvent('${e.id}')">編輯</button>${e.fixed?'':`<button class="tiny" onclick="deleteEvent('${e.id}')">刪除</button>`}</div></article>`).join(''):'<div class="empty">這天還沒有安排行程。<br>點擊「新增」開始規劃吧 ♡</div>'}
+function openEvent(){document.getElementById('eventForm').reset();document.getElementById('eventId').value='';document.getElementById('eventDate').value=activeDay;document.getElementById('eventModalTitle').textContent='Add to itinerary';document.getElementById('eventModal').classList.add('open')}
+function editEvent(id){let e=data.events.find(x=>x.id===id);if(!e)return;openEvent();document.getElementById('eventId').value=id;['Date','Time','Name','Category','Url','Note'].forEach(k=>{let prop=k.toLowerCase();document.getElementById('event'+k).value=e[prop]||''});document.getElementById('eventModalTitle').textContent='Edit itinerary'}
+document.getElementById('eventForm').addEventListener('submit',e=>{e.preventDefault();let id=document.getElementById('eventId').value;let old=data.events.find(x=>x.id===id);let obj={id:id||uid(),date:eventDate.value,time:eventTime.value,name:eventName.value.trim(),category:eventCategory.value,url:eventUrl.value.trim(),note:eventNote.value.trim(),done:old?.done||false,fixed:old?.fixed||false};if(old)Object.assign(old,obj);else data.events.push(obj);activeDay=obj.date;closeModal('eventModal');persist()});
+function toggleEvent(id){let e=data.events.find(x=>x.id===id);if(e&&!e.fixed){e.done=!e.done;persist()}else if(e){e.done=!e.done;persist()}}
+function deleteEvent(id){if(confirm('確定刪除這個行程？')){data.events=data.events.filter(x=>x.id!==id);persist()}}
+function renderMap(){let day=document.getElementById('mapDay').value;let ev=data.events.filter(e=>(day==='all'||e.date===day)&&e.url).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));document.getElementById('mapList').innerHTML=ev.length?ev.map(e=>`<div class="mapitem"><div><strong>${esc(e.name)}</strong><small>${dateLabel(e.date)} · ${e.time||'時間未定'}</small></div><button class="btn ghost" onclick="openLink('${escAttr(e.url)}')">開啟地圖 ↗</button></div>`).join(''):'<div class="empty">還沒有附上地圖連結的景點。<br>可以在每日行程新增時貼上地圖網址。</div>'}
+function openSaved(){document.getElementById('savedForm').reset();document.getElementById('savedModal').classList.add('open')}
+document.getElementById('savedForm').addEventListener('submit',e=>{e.preventDefault();data.saved.push({id:uid(),name:savedName.value.trim(),type:savedType.value,budget:savedBudget.value.trim(),url:savedUrl.value.trim(),note:savedNote.value.trim(),done:false});closeModal('savedModal');persist()});
+function renderSaved(){document.getElementById('savedList').innerHTML=data.saved.length?data.saved.map(s=>`<div class="card"><div class="checkrow" style="border:0;padding:0"><input type="checkbox" ${s.done?'checked':''} onchange="toggleSaved('${s.id}')"><div style="flex:1"><h3 style="margin:0">${esc(s.name)}</h3><div class="muted">${esc(s.type)} ${s.budget?'· '+esc(s.budget):''}</div></div><button class="tiny" onclick="deleteSaved('${s.id}')">刪除</button></div>${s.note?`<p class="muted">${esc(s.note)}</p>`:''}${s.url?`<button class="tiny" onclick="openLink('${escAttr(s.url)}')">開啟連結 ↗</button>`:''}</div>`).join(''):'<div class="empty" style="grid-column:1/-1">還沒有收藏項目。<br>把想買的商品和想逛的店先放進來 ♡</div>'}
+function toggleSaved(id){let x=data.saved.find(a=>a.id===id);x.done=!x.done;persist()}function deleteSaved(id){if(confirm('刪除這個項目？')){data.saved=data.saved.filter(x=>x.id!==id);persist()}}
+function addPack(){let name=prompt('想新增什麼行李項目？');if(!name?.trim())return;let cat=prompt('分類名稱（例如：其他）','其他')||'其他';data.pack.push({id:uid(),name:name.trim(),cat,done:false});persist()}
+function renderPack(){let groups=[...new Set(data.pack.map(x=>x.cat))];let done=data.pack.filter(x=>x.done).length;let pct=data.pack.length?Math.round(done/data.pack.length*100):0;document.getElementById('packPct').textContent=pct+'%';document.getElementById('packBar').style.width=pct+'%';document.getElementById('homeProgress').style.width=pct+'%';document.getElementById('homeProgressText').textContent=`行李清單 ${pct}% 完成 · ${done}/${data.pack.length}`;document.getElementById('packList').innerHTML=groups.map(g=>`<div class="card" style="margin-bottom:12px"><h3>${esc(g)}</h3>${data.pack.filter(x=>x.cat===g).map(x=>`<div class="checkrow"><input type="checkbox" ${x.done?'checked':''} onchange="togglePack('${x.id}')"><span style="flex:1;${x.done?'text-decoration:line-through;color:#82747b':''}">${esc(x.name)}</span><button class="tiny" onclick="deletePack('${x.id}')">×</button></div>`).join('')}</div>`).join('')}
+function togglePack(id){let x=data.pack.find(a=>a.id===id);x.done=!x.done;persist()}function deletePack(id){data.pack=data.pack.filter(x=>x.id!==id);persist()}
+function openInfo(){document.getElementById('infoForm').reset();document.getElementById('infoModal').classList.add('open')}
+document.getElementById('infoForm').addEventListener('submit',e=>{e.preventDefault();data.infos.push({id:uid(),name:infoName.value.trim(),type:infoType.value,detail:infoDetail.value.trim(),url:infoUrl.value.trim()});closeModal('infoModal');persist()});
+function renderInfo(){document.getElementById('infoList').innerHTML=data.infos.length?data.infos.map(x=>`<div class="card"><div class="info-card"><div class="info-icon">✦</div><div style="flex:1"><div class="muted">${esc(x.type)}</div><h3 style="margin:4px 0 8px">${esc(x.name)}</h3><div class="event-note">${esc(x.detail)}</div>${x.url?`<p><button class="tiny" onclick="openLink('${escAttr(x.url)}')">開啟連結 ↗</button></p>`:''}<button class="tiny" onclick="deleteInfo('${x.id}')">刪除</button></div></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1">還沒有重要資訊。<br>可以先加入航班、住宿或預約資料。</div>'}
+function deleteInfo(id){if(confirm('刪除這張資訊卡？')){data.infos=data.infos.filter(x=>x.id!==id);persist()}}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function openLink(url){try{let u=new URL(url);if(['http:','https:'].includes(u.protocol))window.open(u.href,'_blank','noopener')}catch(e){alert('請確認連結格式是否正確。')}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escAttr(s){return esc(s)}
+function renderAll(){renderPlan();renderMap();renderSaved();renderPack();renderInfo()}
+function countdown(){let now=new Date(),target=new Date('2027-01-06T00:00:00+08:00'),diff=Math.ceil((target-now)/86400000);document.getElementById('countNum').textContent=diff>0?diff:diff===0?'0':'♡';document.getElementById('countLabel').textContent=diff>0?'距離出發還有':diff===0?'今天出發！':'旅程回憶中'}
+function saveConfig(){localStorage.setItem('sbUrl',sbUrl.value.trim());localStorage.setItem('sbKey',sbKey.value.trim());alert('已暫存設定。雲端同步仍需完成資料表與權限設定。')}
+load();renderAll();countdown();setInterval(countdown,3600000);
+</script>
+</body></html>
